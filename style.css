@@ -1,0 +1,151 @@
+.header{
+    display: flex;
+    /* make the links in a single line */
+    width: 100%;
+    top: 0;
+    left: 0;
+    /* help to solve the problem of position fixed */
+    position: fixed;
+    justify-content: space-between;
+    /*  logo and links in two ends */
+    align-items: center;
+    /*  will comes center of widt */
+    padding: 1.3rem 10px;
+    /*  intial styling for small pc repsonsive website*/
+    background-color: rgba(235, 161, 93, 0.363);
+    backdrop-filter: blur(50px);
+    /* to blur when the content comes */
+    z-index: 1;
+    /* to avoid overlapping */
+}
+.links{
+    text-decoration: none; /* to remove the underline from the links */
+    color: black;/* to change the color of the links */
+    font-size: 15px;/* to increase the font size of the links */
+    font-weight: 700;     
+    /* ? */
+}
+.links:hover{
+    color: rgb(89, 161, 228);
+    /* to change the color of the links on hover */
+    text-decoration: underline;
+
+}
+
+.logo{
+    font-size: 0.5rem;
+   width: 5%;
+   height: 50px;
+    text-decoration: none;
+    font-weight: 700;
+}
+#check{
+    display: none;
+}
+.icons{
+    font-size: 1.5rem;
+    position: absolute;
+    right: 5%;
+    cursor: pointer;
+    display: none;
+}
+.navbar a{
+    font-size: 1.05rem;
+    color: black;
+    text-decoration: none;
+    font-weight: 500;
+    
+    margin-left: 2.0rem;
+    margin-right: 1.5rem;
+}
+/* small pc responsive website */
+@media(max-width:992px){
+    .header{
+        padding:1.3rem 5%;
+    }
+}
+/* tab responsive website ,new icon should come in navigation bar */
+@media(max-width:768px) {
+    /* icon changing */
+    .icons{
+        display: inline-flex;
+    }
+    #close{
+        display: none;
+    }
+    #check:checked~.icons #menu{
+        display: none;
+
+    }
+    /* ~ this  symbol used to show the siblings  */
+
+     #check:checked~.icons #close{
+        display: block;
+        
+    }
+
+     #check:checked~.navbar{
+        display: block;
+        
+    }
+.navbar{
+    position:absolute;
+    top: 100%;
+    /* header tag 100% */
+    left:0;
+    /* to sart from left */
+    width: 100%;
+    background-color:whitesmoke;
+   display:none;
+   /* intial display should be hidden */
+}
+.navbar a{
+    display: block;
+    font-size: 1.1rem;
+    margin:1.5rem 0px;
+    text-align: center;
+
+}
+}
+@media(max-width:428px) {
+    /* icon changing */
+    .icons{
+        display: inline-flex;
+    }
+    #close{
+        display: none;
+    }
+    #check:checked~.icons #menu{
+        display: none;
+
+    }
+    /* ~ this  symbol used to show the siblings  */
+
+     #check:checked~.icons #close{
+        display: block;
+        
+    }
+
+     #check:checked~.navbar{
+        display: block;
+        
+    }
+.navbar{
+    position:absolute;
+    top: 100%;
+    /* header tag 100% */
+    left:0;
+    /* to sart from left */
+    width: 100%;
+    background-color:whitesmoke;
+   display:none;
+   /* intial display should be hidden */
+}
+.navbar a{
+    display: block;
+    font-size: 1.1rem;
+    margin:1.5rem 0px;
+    text-align: center;
+justify-content: center;
+}
+}

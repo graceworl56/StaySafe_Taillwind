@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeStay - Women's Accommodation Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        .facility-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .facility-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .filter-btn.active {
+            background-color: #8b5cf6;
+            color: white;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') center/cover no-repeat;
+        }
+        @media (max-width: 768px) {
+            .hero-section {
+                background-attachment: scroll;
+            }
+        }
+        .contact-info-card {
+            transition: all 0.3s ease;
+        }
+        .contact-info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <div class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-purple-600">
+                        <i class="fas fa-home mr-2"></i>SafeStay
+                    </div>
+                </div>
+                 <input id="check" type="checkbox">
+         <label for="check" class="icons">
+        <!-- menu icon -->
+          <i id="menu" class="fa-solid fa-bars"></i>
+          <!-- close icon -->
+          <i id="close" class="fa-solid fa-xmark"></i>
+         </label>
+                <nav class=" navbar hidden md:flex space-x-8">
+                    <a href=""></a>
+                          <a href="#home" class=" links text-gray-700 hover:text-purple-600">Home</a>
+                    <a href="#facilities" class=" links text-gray-700 hover:text-purple-600">Facilities</a>
+                    <a href="#about" class=" links text-gray-700 hover:text-purple-600">About</a>
+                    <a href="#contact" class=" links text-gray-700 hover:text-purple-600">Contact</a>
+
+                    <!-- <a href="#home" class="text-gray-700 hover:text-purple-600">Home</a>
+                    <a href="#facilities" class="text-gray-700 hover:text-purple-600">Facilities</a>
+                    <a href="#about" class="text-gray-700 hover:text-purple-600">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-purple-600">Contact</a> -->
+                </nav>
+                
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Background Photo -->
+    <section id="home" class="hero-section pt-32 pb-24 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 text-white drop-shadow-lg">Safe & Comfortable Stays for Women</h1>
+                <p class="text-xl mb-10 text-white drop-shadow-md max-w-3xl mx-auto">Find your perfect accommodation with security, comfort, and community in a supportive women-only environment</p>
+                
+                <!-- Search and Filter Section -->
+                <div class="bg-white bg-opacity-95 backdrop-blur-sm rounded-2xl p-8 shadow-2xl max-w-4xl mx-auto transform transition-all duration-300 hover:shadow-2xl">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-purple-600 font-semibold mb-3">📍 Location</label>
+                            <input type="text" placeholder="Enter city or area" class="w-full p-4 border-2 border-gray-200 rounded-xl text-gray-700 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition duration-300">
+                        </div>
+                        <div>
+                            <label class="block text-purple-600 font-semibold mb-3">⏰ Duration</label>
+                            <select class="w-full p-4 border-2 border-gray-200 rounded-xl text-gray-700 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition duration-300">
+                                <option>1 Day</option>
+                                <option>Few Weeks</option>
+                                <option>1 Month</option>
+                                <option>3 Months</option>
+                                <option>6 Months</option>
+                                <option>1 Year</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-purple-600 font-semibold mb-3">🍽️ Food Option</label>
+                            <select class="w-full p-4 border-2 border-gray-200 rounded-xl text-gray-700 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition duration-300">
+                                <option>With Food</option>
+                                <option>Without Food</option>
+                                <option>Optional Food</option>
+                            </select>
+                        </div>
+                    </div>
+                <a href="#facilities">
+                        <button class="w-full bg-gradient-to-r from-purple-600 to-pink-500 text-white py-4 rounded-xl mt-6 hover:from-purple-700 hover:to-pink-600 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                            <i class="fas fa-search mr-3"></i><a href="#facilities">Find Perfect Stay</a>
+                        </button>
+                </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Explore Accommodation Options</h2>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button class="filter-btn active px-6 py-3 rounded-full border-2 border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white transition duration-300 font-semibold">
+                    All Types
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white transition duration-300 font-semibold">
+                    PG Accommodation
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white transition duration-300 font-semibold">
+                    Hostels
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white transition duration-300 font-semibold">
+                    Apartments
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white transition duration-300 font-semibold">
+                    Service Apartments
+                </button>
+            </div>
+
+            <!-- Facilities Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Facility Card 1 - PG -->
+                <div class="facility-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="./images/cart1.png" alt="Modern PG accommodation for women with comfortable beds and study desks in a clean, well-lit room" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 left-4 bg-purple-600 text-white px-3 py-1 rounded-full text-sm">
+                            PG Accommodation
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Elite Women's PG</h3>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>123 Main Street, Downtown</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-utensils text-purple-600 mr-2"></i>
+                                <span>With Food</span>
+                            </div>
+                            <div class="text-purple-600 font-bold">
+                                ₹8,000/month
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-wifi mr-1"></i> WiFi</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-tshirt mr-1"></i> Laundry</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-shield-alt mr-1"></i> Security</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-parking mr-1"></i> Parking</span>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition duration-300 font-semibold">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 2 - Hostel -->
+                <div class="facility-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="./images/cart2.png" alt="Cozy women's hostel with bunk beds, personal lockers, and shared common area with comfortable seating" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 left-4 bg-pink-500 text-white px-3 py-1 rounded-full text-sm">
+                            Hostel
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Sunrise Women's Hostel</h3>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>456 College Road, Campus Area</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-utensils text-pink-500 mr-2"></i>
+                                <span>Optional Food</span>
+                            </div>
+                            <div class="text-pink-500 font-bold">
+                                ₹6,500/month
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-wifi mr-1"></i> WiFi</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-book mr-1"></i> Study Room</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-shield-alt mr-1"></i> CCTV</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-bicycle mr-1"></i> Bicycle</span>
+                        </div>
+                        <button class="w-full bg-pink-500 text-white py-3 rounded-lg hover:bg-pink-600 transition duration-300 font-semibold">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 3 - Apartment -->
+                <div class="facility-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="./images/cart3.png" alt="Modern studio apartment with kitchenette, living area, and workspace, perfect for working women" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm">
+                            Apartment
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Urban Studio Apartments</h3>
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>789 Business District</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-utensils text-blue-500 mr-2"></i>
+                                <span>Without Food</span>
+                            </div>
+                            <div class="text-blue-500 font-bold">
+                                ₹12,000/month
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-kitchen-set mr-1"></i> Kitchen</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-tv mr-1"></i> TV</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-shield-alt mr-1"></i> 24/7 Security</span>
+                            <span class="bg-gray-100 px-3 py-1 rounded-full text-sm"><i class="fas fa-dumbbell mr-1"></i> Gym</span>
+                        </div>
+                        <button class="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition duration-300 font-semibold">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">About SafeStay</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-purple-600">Our Mission</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        SafeStay was founded with a simple yet powerful mission: to create safe, comfortable, and affordable accommodation options exclusively for women. We understand the unique challenges women face when finding secure housing, especially when relocating for education or work.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Our platform connects women with verified, women-only accommodations that prioritize safety, community, and comfort. Every property listed on SafeStay undergoes a rigorous verification process to ensure it meets our high standards for security and amenities.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600 mb-2">5000+</div>
+                            <div class="text-gray-600">Happy Residents</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-pink-600 mb-2">250+</div>
+                            <div class="text-gray-600">Verified Properties</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">15+</div>
+                            <div class="text-gray-600">Cities</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600 mb-2">24/7</div>
+                            <div class="text-gray-600">Support</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="mt-12">
+                            <img src="./images/s1.avif" 
+                                 alt="SafeStay community gathering" class="rounded-lg shadow-md h-64 w-full object-cover">
+                        </div>
+                        <div>
+                            <img src="./images/s2.avif" 
+                                 alt="SafeStay modern room interior" class="rounded-lg shadow-md h-64 w-full object-cover">
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-purple-600 text-white p-6 rounded-lg shadow-xl">
+                        <div class="text-2xl font-bold">Since 2018</div>
+                        <div class="text-sm">Providing safe stays for women</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Contact Us</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-purple-600">Get In Touch</h3>
+                    <p class="text-gray-600 mb-8">
+                        Have questions about finding the perfect accommodation? Our team is here to help you find a safe and comfortable place that meets all your needs.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Address Card -->
+                        <div class="contact-info-card bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-purple-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 text-lg">Address</h4>
+                                    <p class="text-gray-600 mt-2">123 Safe Street, Women's District</p>
+                                    <p class="text-gray-600">Bangalore, India - 560001</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone Card -->
+                        <div class="contact-info-card bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-pink-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 text-lg">Phone</h4>
+                                    <p class="text-gray-600 mt-2">+91 9876543210</p>
+                                    <p class="text-gray-600">+91 9123456789 (24/7 Support)</p>
+
+ 
+
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- New Card - Business Hours -->
+                        <div class="contact-info-card bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-clock text-blue-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 text-lg">Business Hours</h4>
+                                    <p class="text-gray-600 mt-2">Monday - Friday: 9:00 AM - 6:00 PM</p>
+                                    <p class="text-gray-600">Saturday: 10:00 AM - 4:00 PM</p>
+                                    <p class="text-gray-600">Sunday: Emergency calls only</p>
+                                </div>
+
+
+                    </div>
+                </div>
+ 
+                </div>
+                </div>
+                
+                <!-- Message Form -->
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-6 text-purple-600">Send Us a Message</h3>
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">First Name</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-300 focus:border-purple-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">Last Name</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-300 focus:border-purple-500 transition duration-300">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium">Email Address</label>
+                            <input type="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-300 focus:border-purple-500 transition duration-300">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium">Phone Number</label>
+                            <input type="tel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-300 focus:border-purple-500 transition duration-300">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium">Subject</label>
+                            <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-300 focus:border-purple-500 transition duration-300">
+                                <option>General Inquiry</option>
+                                <option>Property Listing</option>
+                                <option>Partnership</option>
+                                <option>Complaint</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium">Message</label>
+                            <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-300 focus:border-purple-500 transition duration-300"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition duration-300 font-semibold">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            
+        </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-purple-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Why Choose SafeStay?</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">100% Safe & Secure</h3>
+                    <p class="text-gray-600">All accommodations are verified and have 24/7 security with CCTV surveillance.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-3xl text-pink-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Women-Only Community</h3>
+                    <p class="text-gray-600">Exclusive women-only spaces with supportive community environment.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Flexible Durations</h3>
+                    <p class="text-gray-600">Stay for a day, few weeks, months or years with flexible payment options.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">SafeStay</h3>
+                    <p class="text-gray-400">Your trusted partner for safe and comfortable women's accommodations.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Browse Accommodations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Safety Guidelines</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-phone mr-2"></i> +91 9876543210</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@safestay.com</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> 123 Safe Street, City</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2024 SafeStay. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Here you would typically filter the facilities
+                // For now, just show a simple message
+                const filterType = this.textContent.trim();
+                alert(`Filtering by: ${filterType}`);
+            });
+        });
+    </script>
+</body>
+</html>
